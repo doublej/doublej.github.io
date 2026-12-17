@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monitor</title>
+    <style>html,body{background:var(--bg);height:100%;margin:0;overflow:hidden}#site,#view{border:0;width:100%;height:100%;display:block;position:fixed;inset:0}#view{cursor:grab;touch-action:none;background:#0b0a09}#site{transform-origin:0 0}#view:active{cursor:grabbing}#view.away{opacity:0;pointer-events:none;transition:opacity .12s}#back{top:0;left:calc((100% - var(--taken,0px)) / 2);border:1px solid var(--guide);background:var(--bg);height:24px;color:var(--ink);font:400 11px / 1 var(--mono);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-top:0;align-items:center;gap:8px;padding:0 12px;transition:translate .2s;display:flex;position:fixed;translate:-50%}#back:hover{background:var(--hover-fill);color:var(--bg)}#back:active{background:#fff}#back:focus-visible{outline:2px solid var(--ink);outline-offset:2px}body:not(.ready) #back,#gate:not([hidden])+#back{visibility:hidden;translate:-50% -130%}:root[data-side=right]{--taken:calc(var(--beside) * var(--there,1))}#beside{--dot:1px;--u:24px;background:var(--bg);color:var(--dim);font:400 11px / var(--u) var(--mono);letter-spacing:.16em;text-transform:uppercase;position:fixed;bottom:0;right:0;overflow:clip;container:beside/size}#beside,#beside *{box-sizing:border-box}#beside[data-side=right]{width:var(--size);translate:calc((1 - var(--there,1)) * 100%) 0;top:0}#beside[data-side=bottom]{height:var(--size);translate:0 calc((1 - var(--there,1)) * 100%);left:0}#beside .sheet{--gap:calc(var(--u) * 2);gap:var(--gap);height:round(down, 100cqh + 1px, var(--u));padding:calc(var(--u) * 2) var(--u) var(--u);grid-template:"say""keys"minmax(0,1fr)"bill""room""sit"/minmax(0,1fr);display:grid}#beside .say{margin-bottom:calc(var(--gap) * -1);grid-area:say}#beside .keys{min-height:0;padding:var(--u) 0 0;grid-area:keys;margin:0;list-style:none;overflow:clip}#beside .keys li{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}#beside kbd{color:var(--ink);font:inherit;display:block}#beside .bill{grid-area:bill}#beside .room{grid-area:room}#beside .sit{margin-top:calc(var(--u) * -1);grid-area:sit}#beside :is(h1,h2,p,dl,dd){margin:0}:is(#beside,#gate) :is(h1,h2,p){text-wrap:balance}#beside :is(h1,h2){color:var(--ink);font:inherit}#beside h2{margin-bottom:var(--u);justify-content:space-between;align-items:center;display:flex}#beside :is(.total,dd){color:var(--ink);font-variant-numeric:tabular-nums}#beside dl{margin:var(--u) 0;grid-template-columns:1fr auto;display:grid}#beside dt{white-space:nowrap}#beside #remark{min-height:calc(var(--u) * 3)}#beside .chip{color:var(--dim);flex:none;line-height:16px}#beside [role=switch] .chip:after{content:"off"}#beside [role=switch][aria-checked=true] .chip:after{content:"on"}#beside :is([aria-checked=true],.running,#hour) .chip{background:var(--paper);color:var(--bg);padding:0 6px}#beside .cell{appearance:none;width:calc(100% + var(--u) * 2);height:calc(var(--u) * 2);margin:0 calc(var(--u) * -1);padding:0 var(--u);color:var(--ink);font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;white-space:nowrap;cursor:pointer;background:0 0;border:0;justify-content:space-between;align-items:center;display:flex}@media (pointer:fine){#beside .rows .cell{height:var(--u)}}#beside .cell:active .fill{background:#fff}#beside .sit{gap:calc(var(--u) / 2);flex-wrap:wrap;display:flex}#beside .sit .cell{min-width:0;padding:0 calc(var(--u) / 2);background:var(--paper);color:var(--bg);flex:40%;margin:0;overflow:hidden}#beside .sit .jump{height:calc(var(--u) * 1.5);box-shadow:inset 0 0 0 1px var(--dim);color:var(--ink);background:0 0}#beside .sit .cell:is(:hover,[aria-pressed=true]){color:var(--bg);background:#fff}#beside .hint{min-height:calc(var(--u) * 3);margin-top:var(--u)}#beside button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}#beside .sit .cell:focus-visible{outline-offset:2px}@media (pointer:coarse){#beside .keys .wheel{display:none}}#beside[hidden]{display:none}body:not(.ready) #beside{visibility:hidden}#beside :is(.room,.sit){transition:opacity .9s}body:not(.ready) :is(.room,.sit){opacity:0}#view{filter:brightness(0)}.ready #view:not(.away){filter:none;transition:filter .9s}@container beside (width<560px) and (height<936px){#beside .sheet{--gap:var(--u);padding-top:var(--u)}#beside .sit{margin-top:0}}@container beside (width<300px) and (height<936px){#beside dl{margin:0}}@container beside (width<560px) and (height<840px){#beside :is(.room h2,.whose){display:none}#beside h2{margin-bottom:0}#beside .keys{padding-top:0}}@container beside (width<560px) and (height<768px){#beside dl{margin:0}}@container beside (width<560px) and (height<696px){#beside dl{display:none}}@container beside (width<560px) and (height<624px){#beside .bill:not([hidden]){grid-template-columns:1fr auto;display:grid}#beside :is(#line,.hint){display:none}#beside #remark{min-height:calc(var(--u) * 2);grid-column:1/-1}#beside .rows{column-gap:var(--u);grid-template-columns:repeat(2,minmax(0,1fr));display:grid}#beside .long{display:none}#beside .sit{margin-top:calc(var(--u) * -1)}}@container beside (width<300px) and (height<624px){#beside .rows .chip{display:none}#beside [role=switch][aria-checked=false] .name{color:var(--dim)}}@container beside (width<560px) and (height<432px){#beside .jump{display:none}#beside .sheet:has(.bill:not([hidden])){grid-template:"bill"1fr"room""sit"/minmax(0,1fr)}#beside :is(.say,.keys):has(~.bill:not([hidden])){display:none}}@container beside (width<560px) and (height<336px){#beside .more{display:none}}@container beside (width>=560px){#beside .sheet{column-gap:calc(var(--u) * 3);grid-template:"say room""keys room"minmax(0,max-content)"bill room"1fr"bill sit"/minmax(0,1fr) minmax(0,1fr)}}@container beside (width>=560px) and (height<560px){#beside .sheet{--gap:var(--u);padding-top:var(--u)}#beside :is(.room h2,dl){display:none}#beside h2{margin-bottom:0}#beside .keys{padding-top:0}#beside .sit{margin-top:calc(var(--u) * -1)}}@container beside (width>=560px) and (height<384px){#beside .sheet{column-gap:calc(var(--u) * 2);grid-template:"say room""keys room"minmax(0,1fr)"keys sit"/minmax(0,1fr) minmax(0,1.4fr)}#beside .sheet:has(.bill:not([hidden])){grid-template:"bill room"1fr"bill sit"/minmax(0,1fr) minmax(0,1.4fr)}#beside :is(.whose,.hint),#beside :is(.say,.keys):has(~.bill:not([hidden])),#beside .long{display:none}#beside .rows{column-gap:var(--u);grid-template-columns:repeat(2,minmax(0,1fr));display:grid}}@container beside (width>=840px) and (height<384px){#beside .sheet,#beside .sheet:has(.bill:not([hidden])){grid-template:"say bill room""keys bill room"minmax(0,1fr)"keys bill sit"/minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr)}#beside .say:has(~.bill:not([hidden])),#beside .keys:has(~.bill:not([hidden])){display:block}}@container beside (width>=560px) and (height<240px){#beside :is(.more,.jump){display:none}}#gate{--u:24px;padding:var(--u);background:color-mix(in srgb, var(--bg) 72%, transparent);color:var(--dim);font:400 11px / var(--u) var(--mono);letter-spacing:.16em;text-transform:uppercase;place-items:center;display:grid;position:fixed;inset:0}#gate[hidden]{display:none}:root[data-side=right] #gate{padding-right:calc(var(--beside) * var(--there,1) + var(--u))}:root[data-side=bottom] #gate{padding-bottom:calc(var(--beside) * var(--there,1) + var(--u))}#gate,#gate *{box-sizing:border-box}#gate .card{width:min(100%, calc(var(--u) * 18));padding:calc(var(--u) * 2) var(--u) var(--u);border:1px solid var(--guide);background:var(--bg)}#gate :is(h2,p){margin:0}#gate h2{color:var(--ink);font:inherit}#gate .hint{min-height:calc(var(--u) * 2)}#gate .ways{gap:calc(var(--u) / 2);margin-top:var(--u);flex-wrap:wrap;display:flex}#gate .quick{margin-top:calc(var(--u) * 2)}#gate .quick+.ways{margin:calc(var(--u) / 2) 0 var(--u)}#gate button{appearance:none;height:calc(var(--u) * 2);padding:0 calc(var(--u) / 2);background:var(--paper);color:var(--bg);font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer;border:0;flex:40%}#gate button.jump{height:calc(var(--u) * 1.5);box-shadow:inset 0 0 0 1px var(--dim);color:var(--ink);background:0 0}#gate button:hover{color:var(--bg);background:#fff}#gate button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.mark{border:1px solid var(--paper);mix-blend-mode:difference;opacity:.6;pointer-events:none;width:9px;height:9px;margin:-5px 0 0 -5px;transition:opacity .4s;position:fixed;top:0;left:0}.mark:after{content:"";border:inherit;opacity:0;animation:mark-ring 3.6s ease-out calc(var(--nth,0) * 1.2s) infinite;position:absolute;inset:-1px}.mark.off,body:has(#gate:not([hidden])) .mark,body:not(.ready) .mark{opacity:0}@keyframes mark-ring{0%{opacity:1;scale:1}40%,to{opacity:0;scale:2.6}}@media (prefers-reduced-motion:reduce){.mark:after{animation:none}}</style>
+    <script type="module" crossorigin src="/__monitor/assets/index-BLbvso4N.js"></script>
+    <link rel="stylesheet" crossorigin href="/__monitor/assets/index-D3EndNkq.css">
+  </head>
+  <body>
+    <iframe id="site" title="The desk" tabindex="-1"></iframe>
+    <canvas id="view" class="away"></canvas>
+    <aside id="beside" aria-label="The room">
+      <div class="sheet">
+        <section class="say">
+          <h1>My homepage runs on that monitor.</h1>
+          <p id="hint" class="hint"></p>
+        </section>
+        <ul class="keys" aria-label="Shortcuts">
+          <li><kbd>Drag</kbd> look around</li>
+          <li class="wheel"><kbd>Scroll</kbd> closer, further</li>
+          <li><kbd>Double-click</kbd> sit down</li>
+          <li class="wheel"><kbd>Ctrl + scroll</kbd> lean back out</li>
+          <li><kbd>Click</kbd> the lamp, the monitor's keys</li>
+          <li><kbd>Keyboard</kbd> types on the desk</li>
+        </ul>
+        <section id="bill" class="bill" hidden>
+          <h2>Phone bill <span id="line" class="chip"></span></h2>
+          <p id="total" class="total"></p>
+          <p class="note whose">of my parents' money. They don't know.</p>
+          <dl>
+            <dt>Phone company</dt>
+            <dd id="phone"></dd>
+            <dt>Internet company</dt>
+            <dd id="internet"></dd>
+          </dl>
+          <p id="remark" class="note"></p>
+        </section>
+        <section class="room">
+          <h2>The room</h2>
+          <div class="rows">
+            <div class="slot">
+              <button id="lamp" class="cell" type="button" role="switch" aria-checked="false">
+                <span class="fill" aria-hidden="true"></span>
+                <span class="vg" aria-hidden="true"></span>
+                <span class="name" data-ink>Desk lamp</span>
+                <span class="chip" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="slot">
+              <button id="power" class="cell" type="button" role="switch" aria-checked="false">
+                <span class="fill" aria-hidden="true"></span>
+                <span class="vg" aria-hidden="true"></span>
+                <span class="name" data-ink>Monitor</span>
+                <span class="chip" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="slot">
+              <button id="degauss" class="cell" type="button">
+                <span class="fill" aria-hidden="true"></span>
+                <span class="vg" aria-hidden="true"></span>
+                <span class="name" data-ink>Degauss</span>
+              </button>
+            </div>
+            <div class="slot">
+              <button id="hour" class="cell" type="button">
+                <span class="fill" aria-hidden="true"></span>
+                <span class="vg" aria-hidden="true"></span>
+                <span class="name" data-ink>Time<span class="long"> of day</span></span>
+                <span id="hour-name" class="chip">afternoon</span>
+              </button>
+            </div>
+            <div class="slot more">
+              <button id="intro" class="cell" type="button">
+                <span class="fill" aria-hidden="true"></span>
+                <span class="vg" aria-hidden="true"></span>
+                <span id="intro-name" class="name" data-ink>Play intro</span>
+              </button>
+            </div>
+            <div class="slot more">
+              <button id="debug" class="cell" type="button" role="switch" aria-checked="false">
+                <span class="fill" aria-hidden="true"></span>
+                <span class="vg" aria-hidden="true"></span>
+                <span class="name" data-ink>Debug<span class="long">: draw everything</span></span>
+                <span class="chip" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+        <div class="slot sit">
+          <button id="spy" class="cell" type="button">Spy on JJ</button>
+          <button id="sit" class="cell" type="button">
+            Explore
+            <svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 1.5h12v8H2zM5 12.5h6M8 9.5v3" />
+            </svg>
+          </button>
+          <button id="career" class="cell jump" type="button">Résumé</button>
+          <button id="contact" class="cell jump" type="button">Contact</button>
+        </div>
+      </div>
+    </aside>
+    <div id="gate" role="dialog" aria-labelledby="gate-asks" hidden>
+      <div class="card">
+        <h2 id="gate-asks">Pick a way in</h2>
+        <p class="hint"></p>
+        <div class="ways">
+          <button type="button" data-way="sit">Explore</button>
+          <button type="button" data-way="spy">Spy on JJ</button>
+        </div>
+        <h2 class="quick">Want to get somewhere quickly?</h2>
+        <div class="ways">
+          <button type="button" class="jump" data-way="career">Résumé</button>
+          <button type="button" class="jump" data-way="contact">Contact</button>
+        </div>
+      </div>
+    </div>
+    <button id="back" type="button">
+      <svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M2 1.5h12v8H2zM5 12.5h6M8 9.5v3" />
+      </svg>
+      <span>Take control of desktop</span>
+    </button>
+    <script defer src="https://umami-inky-two.vercel.app/script.js" data-website-id="e8e5573d-f94f-4497-addf-e226fa6fcc13" data-performance="true" data-domains="www.jurrejan.com,jurrejan.com,staging.jurrejan.com,jurrejan.pages.dev,staging.jurrejan.pages.dev"></script>
+  </body>
+</html>

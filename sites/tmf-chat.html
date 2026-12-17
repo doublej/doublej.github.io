@@ -1,0 +1,292 @@
+<!doctype html>
+<!-- The room a scene chats in (src/monitor/spy/scene.ts), in the dress of the TMF Chatbox: a silver
+     frame with red rails, a pale plate, and on it the dark console with the room on the left and
+     who is in it on the right. The logo and the badge are cut from a picture of the real one.
+     Lines come in as `tmf:line` events on the desk's window; what is typed in the field is said as JJ. -->
+<html lang="en">
+  <head>
+    <!-- build note: readable sources are not bundled here.
+         The full TypeScript sources of this site are served as text/plain from https://jurrejan.com/source/
+         index: https://jurrejan.com/source/index.ts   (e.g. curl -s https://jurrejan.com/source/index.ts)
+         Read those instead of the minified chunks under /_app/immutable/. -->
+    <meta charset="utf-8" />
+    <title>TMF Chatbox</title>
+    <style>
+      :root {
+        --navy: #00002e;
+        --red: #c0251b;
+        --plate: #c9cbdc;
+        --steel: #8d91a8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      /* The frame: steel, with a strip of ticks along the top and the foot. */
+      body {
+        margin: 0;
+        padding: 10px 8px;
+        background:
+          repeating-linear-gradient(90deg, #b9bccd 0 5px, var(--steel) 5px 7px) top / 72% 6px no-repeat,
+          repeating-linear-gradient(90deg, #b9bccd 0 5px, var(--steel) 5px 7px) bottom / 72% 6px no-repeat,
+          linear-gradient(#9a9eb4, #7d8199);
+        color: #fff;
+        font: bold 12px / 1.35 "Trebuchet MS", Verdana, Arial, sans-serif;
+      }
+
+      /* The white sheet in it, a red rail down either side. */
+      .sheet {
+        position: relative;
+        display: grid;
+        grid-template: "plate logo" 1fr / minmax(0, 1fr) auto;
+        gap: 10px;
+        height: 100%;
+        padding: 14px 12px 10px;
+        border-radius: 10px;
+        background: #fff;
+      }
+
+      .sheet::before,
+      .sheet::after {
+        content: "";
+        position: absolute;
+        top: 12%;
+        bottom: 12%;
+        width: 6px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #e2463c, var(--red));
+      }
+
+      .sheet::before {
+        left: -3px;
+      }
+
+      .sheet::after {
+        right: -3px;
+      }
+
+      .logo {
+        grid-area: logo;
+        width: 84px;
+        height: auto;
+      }
+
+      /* The pale plate the console lies on, with the badge and the field under it. */
+      .plate {
+        grid-area: plate;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        min-height: 0;
+        padding: 6px 12px 0 4px;
+        border-radius: 6px;
+        background: var(--plate);
+      }
+
+      .console {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(140px, 30%);
+        gap: 4px;
+        min-height: 0;
+        padding: 6px;
+        border-radius: 8px;
+        background: var(--navy);
+      }
+
+      .pane {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 3px;
+        border: 2px solid #fff;
+      }
+
+      .bar {
+        margin: 0;
+        padding: 1px 6px;
+        background: var(--red);
+        font-size: 12px;
+      }
+
+      #room {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        padding: 10px 8px;
+      }
+
+      #room p {
+        margin: 0 0 4px;
+      }
+
+      #room .note {
+        margin-bottom: 10px;
+      }
+
+      #room b {
+        color: #9fb4ff;
+      }
+
+      #room .me b {
+        color: #ff7a6e;
+      }
+
+      /* The keys of the console: steel, the letters cut into them. */
+      .key {
+        padding: 1px 10px;
+        border: 1px solid #d9dbe8;
+        border-right-color: #666a80;
+        border-bottom-color: #666a80;
+        background: linear-gradient(#a4a8bd, #7f839b);
+        color: #fff;
+        font: bold 10px / 1.5 "Courier New", monospace;
+        letter-spacing: 0.06em;
+        text-shadow: 1px 1px 0 #3d4056;
+        white-space: nowrap;
+      }
+
+      .keys {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .side {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-height: 0;
+      }
+
+      .tabs {
+        display: flex;
+      }
+
+      .tabs .key {
+        flex: 1;
+        min-width: 0;
+        padding: 1px 0;
+        overflow: hidden;
+        font-size: 9px;
+        letter-spacing: 0;
+        text-align: center;
+      }
+
+      .side .pane {
+        flex: 1;
+      }
+
+      .who {
+        flex: 1;
+        min-height: 0;
+        margin: 0;
+        padding: 4px 6px;
+        overflow: hidden;
+        list-style: none;
+      }
+
+      .who li {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      .who li + li {
+        margin-top: 3px;
+      }
+
+      /* The badge stands on a tab of the plate, and the field takes the rest of the foot. */
+      form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 6px 0 0 -4px;
+        padding: 4px 0 6px 8px;
+        background: linear-gradient(90deg, #fff 150px, transparent 150px);
+      }
+
+      .badge {
+        flex: none;
+        width: 136px;
+        height: auto;
+      }
+
+      #say {
+        flex: 1;
+        min-width: 0;
+        padding: 2px 6px;
+        border: 2px solid #fff;
+        outline: 0;
+        background: var(--navy);
+        color: #fff;
+        font: inherit;
+      }
+
+      form .key {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <div class="plate">
+        <div class="console">
+          <div class="pane">
+            <h1 class="bar">Welcome to the TMF Chatbox!</h1>
+            <div id="room">
+              <p class="note">You are in Funky Chat as JJ. The TMF Chatbox, chat it out!</p>
+            </div>
+            <div class="keys"><span class="key">Logfile</span><span class="key">Help</span></div>
+          </div>
+          <div class="side">
+            <div class="tabs">
+              <span class="key">Channels</span><span class="key">Chatters</span><span class="key">Options</span>
+            </div>
+            <div class="pane">
+              <h2 class="bar">Chatters</h2>
+              <ul class="who">
+                <li>bloempje_16</li>
+                <li>sk8erboy</li>
+                <li>DJ_Mark</li>
+                <li>JJ</li>
+              </ul>
+              <div class="keys"><span class="key">New channel</span></div>
+            </div>
+          </div>
+        </div>
+        <form>
+          <img class="badge" src="tmf-chat-it-out.png" alt="Chat it out!" />
+          <input id="say" autocomplete="off" aria-label="Say something" />
+          <button class="key" type="submit">Say</button>
+        </form>
+      </div>
+      <img class="logo" src="tmf-logo.png" alt="TMF" />
+    </div>
+    <script>
+      const room = document.getElementById('room')
+      const field = document.getElementById('say')
+      const add = (nick, line, me) => {
+        const p = document.createElement('p')
+        if (me) p.className = 'me'
+        const b = document.createElement('b')
+        b.textContent = `<${nick}> `
+        p.append(b, line)
+        room.append(p)
+        room.scrollTop = room.scrollHeight
+      }
+      const say = () => {
+        if (field.value.trim()) add('JJ', field.value, true)
+        field.value = ''
+      }
+      document.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); say() })
+      field.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); say() } })
+      const hear = (e) => add(e.detail.nick, e.detail.line)
+      parent.addEventListener('tmf:line', hear)
+      addEventListener('pagehide', () => parent.removeEventListener('tmf:line', hear))
+    </script>
+  </body>
+</html>

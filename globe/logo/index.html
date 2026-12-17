@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+	<head>
+    <!-- build note: readable sources are not bundled here.
+         The full TypeScript sources of this site are served as text/plain from https://jurrejan.com/source/
+         index: https://jurrejan.com/source/index.ts   (e.g. curl -s https://jurrejan.com/source/index.ts)
+         Read those instead of the minified chunks under /_app/immutable/. -->
+		<meta charset="utf-8" />
+		<!-- The case is a device, not a document: a visitor who pinches is reaching for
+		     the desk's own density key, and a page that zoomed under them would take
+		     the deck's keys off the bottom of the screen with it. Android honours this;
+		     Safari stopped in iOS 10 and is held off by `touch-action` and the
+		     `gesture*` events instead - see $lib/deck/handheld.svelte.ts. -->
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+		/>
+		<title>projects by jj</title>
+		<link rel="preload" as="font" type="font/woff2" href="/fonts/Web437_IBM_VGA_8x16.woff2" crossorigin>
+		<link href="/_app/immutable/entry/start.DD4PF9OK.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BnJqFCn6.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CO3gYdCm.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.BdFG83lW.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/xihTtKlq.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DclECHGd.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.i7kN09rO.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B_6_dTuf.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CIfYbuf1.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/a9LGq-Sn.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CujPhAFz.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B5UYlQWT.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BZt2lbFQ.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B9MT_1Gf.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BCNKESAM.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CPBsYvLp.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/By_HEbJT.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Bnqkxg3p.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/lxxsbPaQ.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/4.BQ3aUEj8.js" rel="modulepreload">
+		<!--1d6bxr2--><!----><title>JJ Online wordmark</title>
+		<link href="/_app/immutable/assets/0.Cln0iimi.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/4.BE22saNh.css" rel="stylesheet">
+		<!-- data-domains is the tracker's own allow list: without it every preview
+		     build on localhost posts a page view the collector answers 403, which is
+		     a console error on every local run and a hit that was never a visit. The
+		     hosts here are the ones the bridge admits, minus the local ones. -->
+		<!-- data-performance turns on the tracker's own web vitals: ttfb, fcp, lcp,
+		     cls and inp, once per visit at the end of it. Worth having here where
+		     the first paint is a canvas the size of the glass and the vendored Doom
+		     build is six megabytes - the numbers say which of those a visitor on a
+		     phone actually waited for. -->
+		<script defer src="https://umami-inky-two.vercel.app/script.js" data-website-id="e8e5573d-f94f-4497-addf-e226fa6fcc13" data-performance="true" data-domains="www.jurrejan.com,jurrejan.com,staging.jurrejan.com,jurrejan.pages.dev,staging.jurrejan.pages.dev"></script>
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[0--><!--[--><div class="box svelte-12qhfyh"><div class="pan svelte-12qhfyh"><div class="stage svelte-1ib2ars" style="--cur-arrow: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=&quot;) 0 0, default;--cur-move: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=&quot;) 0 0, move;--cur-size: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=&quot;) 0 0, ew-resize;--cur-size-ns: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=&quot;) 0 0, ns-resize;--cur-size-nwse: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=&quot;) 0 0, nwse-resize;--cur-size-nesw: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=&quot;) 0 0, nesw-resize;--cur-wait: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=&quot;) 0 0, wait;--cur-cross: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=&quot;) 0 0, crosshair"><!--[--><main class="room svelte-1d6bxr2"><div class="plate svelte-1d6bxr2" style="--plate-aspect: 2.375;"><canvas class="svelte-1d6bxr2"></canvas> <img class="reference svelte-1d6bxr2" src="/globe/passport-logo.webp" alt="" style="opacity: 0;"/></div> <label class="knob svelte-1d6bxr2">Reference <input type="range" min="0" max="1" step="0.01" value="0"/></label></main><!--]--><!----> <!--[-1--><!--]--><!----> <!--[0--><img class="ptr svelte-1ib2ars" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20shape-rendering%3D%22crispEdges%22%20fill%3D%22%23fff%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20paint-order%3D%22stroke%22%3E%3Cpath%20d%3D%22M3%202%20L3%2023%20L9%2017%20L13%2026%20L16%2025%20L12%2016%20L20%2016%20Z%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" width="32" height="32"/><!--]--></div><!----></div> <!--[-1--><!--]--></div> <!--[-1--><!--]--><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_3z4pe9 = {
+						base: ""
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/_app/immutable/entry/start.DD4PF9OK.js"),
+						import("/_app/immutable/entry/app.BdFG83lW.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+	<head>
+    <!-- build note: readable sources are not bundled here.
+         The full TypeScript sources of this site are served as text/plain from https://jurrejan.com/source/
+         index: https://jurrejan.com/source/index.ts   (e.g. curl -s https://jurrejan.com/source/index.ts)
+         Read those instead of the minified chunks under /_app/immutable/. -->
+		<meta charset="utf-8" />
+		<title>DOOM.EXE</title>
+		<style>
+			body {
+				margin: 0;
+				background: #000;
+			}
+		</style>
+	</head>
+	<body>
+		<!-- The page the game actually lives in, one pixel wide in the corner of
+		     the desk. It is here for the one thing a window cannot do to a
+		     WebAssembly program: end it. This build cannot be paused - it re-arms
+		     its own main loop out of Asyncify every frame, so pauseMainLoop is a
+		     no-op and hammering it wedges the game for good - and a browser will
+		     not collect a module whose timers it is still calling. Taking the
+		     frame off the desk is the whole answer: the instance, its timers, its
+		     loop and its voice were all made in here and all go at once.
+
+		     The canvas is not: it belongs to the window out there, is handed in
+		     through startDoom, and is drawn into from in here. So the desk's own
+		     painter photographs an ordinary canvas on an ordinary window, and
+		     knows nothing about any of this. -->
+		<div id="doom-keys" tabindex="-1"></div>
+		<script type="module">
+			import createDoom from './websockets-doom.js'
+
+			/* Started by the window, once, with everything the game is made of:
+			   the canvas it draws on, the files it is given, the environment SDL
+			   reads at video init, and the bus its voice hangs on - all of them
+			   objects from the desk's own document, which is allowed because this
+			   page and that one are the same origin. */
+			window.startDoom = async ({ canvas, args, files, env, sdl2, onFault, print, printErr }) => {
+				let down = false
+				const fell = (fault) => {
+					if (down) return
+					down = true
+					onFault(fault)
+				}
+				const mod = await createDoom({
+					canvas,
+					noInitialRun: true,
+					/* The two ways the program ends without the page being told:
+					   abort(), which is a fault, and exit(), which is the player
+					   choosing Quit Game from Doom's own menu. Both leave the last
+					   frame standing on a canvas nothing will draw to again - a
+					   window that reads as hung unless the window says otherwise. */
+					onAbort: () => fell('crash'),
+					onExit: () => fell('crash'),
+					...(sdl2 ? { SDL2: sdl2 } : {}),
+					print,
+					printErr,
+					preRun: [
+						(m) => {
+							Object.assign(m.ENV, env)
+							/* Six megabytes over somebody's line, so the file that never
+							   arrives is the likeliest fault here. Emscripten answers one
+							   by throwing a string into a promise nobody holds and then
+							   simply never starting - no rejection to catch, no module to
+							   time out - so this onerror is the only word the window gets. */
+							for (const [name, url, write] of files)
+								m.FS.createPreloadedFile('/', name, url, true, write, undefined, () =>
+									fell('load'),
+								)
+						},
+					],
+				})
+				mod.callMain(args)
+			}
+		</script>
+	</body>
+</html>

@@ -1,0 +1,1 @@
+.win.marks-win{top:calc(var(--u) * 12);left:var(--gutter-r-x);width:calc(var(--u) * 11 + var(--gw,0px));height:calc(var(--u) * 11 + var(--gh,0px));flex-direction:column;display:none}.marks-win .body{flex:1;min-height:0}@container style(--desk-wide:1){.win.marks-win{display:flex}}.mk.svelte-116i9xw{width:calc(var(--u) / 2);height:calc(var(--u) / 2);fill:currentColor}

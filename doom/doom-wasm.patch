@@ -1,0 +1,46 @@
+diff --git a/configure.ac b/configure.ac
+index ae1320b..f8eb5fb 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -115,7 +115,7 @@ AS_IF([test "x$with_libpng" != xno], [
+ 
+ # TODO: We currently link everything against libraries that don't need it.
+ # Use the specific library CFLAGS/LIBS variables instead of setting them here.
+-EMFLAGS="-gsource-map -s INVOKE_RUN=1 -s USE_SDL=2 -s USE_SDL_MIXER=2 -s LEGACY_GL_EMULATION=0 -s USE_SDL_NET=2 -s ASSERTIONS=0 -s WASM=1 -s ALLOW_MEMORY_GROWTH=0 -s FORCE_FILESYSTEM=1 -s EXTRA_EXPORTED_RUNTIME_METHODS=[['FS','ccall']] -s SAFE_HEAP=1 -s EXIT_RUNTIME=1 -s STACK_OVERFLOW_CHECK=1 -s PROXY_POSIX_SOCKETS=0 -s USE_PTHREADS=0 -s PROXY_TO_PTHREAD=0 -s TOTAL_MEMORY=64MB -s ERROR_ON_UNDEFINED_SYMBOLS=0 -s ASYNCIFY -O3 --source-map-base /"
++EMFLAGS="-s INVOKE_RUN=0 -s USE_SDL=2 -s USE_SDL_MIXER=2 -s LEGACY_GL_EMULATION=0 -s USE_SDL_NET=2 -s ASSERTIONS=0 -s WASM=1 -s ALLOW_MEMORY_GROWTH=0 -s FORCE_FILESYSTEM=1 -s EXPORTED_RUNTIME_METHODS=FS,ENV,callMain,ccall -s MODULARIZE=1 -s EXPORT_ES6=1 -s ENVIRONMENT=web -s EXIT_RUNTIME=1 -s PROXY_POSIX_SOCKETS=0 -s USE_PTHREADS=0 -s PROXY_TO_PTHREAD=0 -s TOTAL_MEMORY=64MB -s ERROR_ON_UNDEFINED_SYMBOLS=0 -s ASYNCIFY -O3"
+ 
+ CFLAGS="$CFLAGS $SDL_CFLAGS ${SAMPLERATE_CFLAGS:-} ${PNG_CFLAGS:-} $EMFLAGS"
+ LDFLAGS="$LDFLAGS $SDL_LIBS ${SAMPLERATE_LIBS:-} ${PNG_LIBS:-} $EMFLAGS -lwebsocket.js"
+diff --git a/opl/opl.c b/opl/opl.c
+index a1aa1d9..4daa373 100644
+--- a/opl/opl.c
++++ b/opl/opl.c
+@@ -23,6 +23,10 @@
+ 
+ #include "SDL.h"
+ 
++#ifdef __EMSCRIPTEN__
++#include <emscripten.h>
++#endif
++
+ #include "opl.h"
+ #include "opl_internal.h"
+ 
+@@ -495,7 +499,17 @@ void OPL_Delay(uint64_t us)
+ 
+     while (!delay_data.finished)
+     {
++#ifdef __EMSCRIPTEN__
++        // The callback that sets finished is run by the audio callback, which
++        // on this build is the same (single) thread that is waiting here, so a
++        // condition variable can only deadlock. Yield to the event loop
++        // instead and let the audio callback run.
++        SDL_UnlockMutex(delay_data.mutex);
++        emscripten_sleep(1);
++        SDL_LockMutex(delay_data.mutex);
++#else
+         SDL_CondWait(delay_data.cond, delay_data.mutex);
++#endif
+     }
+ 
+     SDL_UnlockMutex(delay_data.mutex);

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Not a real path. It is the honeypot bait carried by every built chunk and
+# page (scripts/honeypot-bait.ts), trapped at functions/source/[[path]].ts.
+# A crawler that reads this line never bites; one that ignores it is the point.
+Disallow: /source/

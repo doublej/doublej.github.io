@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+	<head>
+    <!-- build note: readable sources are not bundled here.
+         The full TypeScript sources of this site are served as text/plain from https://jurrejan.com/source/
+         index: https://jurrejan.com/source/index.ts   (e.g. curl -s https://jurrejan.com/source/index.ts)
+         Read those instead of the minified chunks under /_app/immutable/. -->
+		<meta charset="utf-8" />
+		<title>FT2.EXE</title>
+		<style>
+			body {
+				margin: 0;
+				background: #000;
+			}
+		</style>
+	</head>
+	<body>
+		<!-- The page the tracker lives in, one pixel in the corner of the desk,
+		     as Doom's does (static/doom/host.html): closing the window takes the
+		     frame away, and the instance, its timers and its voice go with it.
+
+		     Unlike Doom the canvas is in here, not out on the desk: the build
+		     finds its screen by the id #ft2-canvas in its own document. The
+		     window copies each frame out onto a canvas of its own, which is the
+		     one the tube photographs - so the WebGL buffer is kept between
+		     frames, or a frame drawn while a dialog holds the program would be
+		     gone by the time the desk came to copy it. -->
+		<canvas id="ft2-canvas" width="632" height="400"></canvas>
+		<script>
+			const getContext = HTMLCanvasElement.prototype.getContext
+			HTMLCanvasElement.prototype.getContext = function (type, opts) {
+				const keep = String(type).startsWith('webgl')
+				return getContext.call(this, type, keep ? { ...opts, preserveDrawingBuffer: true } : opts)
+			}
+		</script>
+		<script src="./ft2-wasm.js"></script>
+		<script>
+			/* Started by the window, once. `sdl2` is the bus its voice hangs on,
+			   from the desk's own document - allowed because this page and that
+			   one are the same origin. The build is Closure-compiled, so SDL's
+			   audio context is kept under the minified name `Re`: handing one in
+			   there is what puts the tracker on the desk's mixer rather than on a
+			   context of its own. */
+			window.startFt2 = async ({ sdl2, onFault, print, printErr }) => {
+				const canvas = document.getElementById('ft2-canvas')
+				const mod = await createFT2Module({
+					canvas,
+					print,
+					printErr,
+					onAbort: () => onFault('crash'),
+					...(sdl2 ? { SDL2: { Re: sdl2 } } : {}),
+				})
+				const call = (name) => mod.ccall(name, 'boolean', [], [], { async: true })
+				if (!(await call('ft2_init_web')) || !(await call('ft2_init_full_ui')))
+					throw new Error('the tracker did not start')
+				/* Reachable from a probe, the way the desk's own state is. */
+				window.ft2Module = mod
+				return { mod, canvas }
+			}
+		</script>
+	</body>
+</html>
